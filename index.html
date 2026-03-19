@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculateur de flèches de progression</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Tir à l'arc &middot; Outil club</p>
+        <h1>Calculateur de flèches de progression</h1>
+        <p class="hero__lead">
+          Sélectionnez une distance, un blason et une couleur de flèche de progression
+          pour obtenir le score à réaliser ainsi que la moyenne par flèche.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-label="Paramètres de calcul">
+        <div class="panel__header">
+          <h2>Paramètres</h2>
+          <p>Affinez la configuration avant votre passage de flèche.</p>
+        </div>
+        <div class="grid grid--controls" id="control-grid">
+          <label class="field">
+            <span>Distance</span>
+            <select id="distance-select" aria-label="Distance en mètres">
+              <option value="18">18 m</option>
+              <option value="25">25 m</option>
+              <option value="30">30 m</option>
+              <option value="50">50 m</option>
+              <option value="70">70 m</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Blason</span>
+            <select id="target-select" aria-label="Diamètre du blason en centimètres">
+              <option value="40">40 cm</option>
+              <option value="60">60 cm</option>
+              <option value="80">80 cm</option>
+              <option value="122">122 cm</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Flèche de progression</span>
+            <select id="color-select" aria-label="Couleur de la flèche">
+              <option value="blanche">Blanche</option>
+              <option value="noire">Noire</option>
+              <option value="bleue">Bleue</option>
+              <option value="rouge">Rouge</option>
+              <option value="jaune">Jaune</option>
+              <option value="bronze">Bronze</option>
+              <option value="argent">Argent</option>
+              <option value="or">Or</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <article class="result-card">
+          <header>
+            <p id="result-caption">Score minimal</p>
+            <h3 id="result-score">&mdash;</h3>
+          </header>
+          <p id="result-detail">Sélectionnez vos paramètres pour commencer.</p>
+        </article>
+        <article class="result-card result-card--secondary">
+          <header>
+            <p>Moyenne par flèche</p>
+            <h3 id="result-average">&mdash;</h3>
+          </header>
+          <p>Basé sur 36 flèches (6 volées de 6).</p>
+        </article>
+      </section>
+
+      <section class="panel panel--table" aria-label="Table de référence">
+        <div class="panel__header">
+          <h2>Table de progression simulée</h2>
+          <p>
+            Les scores sont calculés à partir d'un modèle ajustable combinant la difficulté
+            de la distance, la taille du blason et le niveau de la flèche. Adaptez-le à vos valeurs officielles si besoin.
+          </p>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Flèche</th>
+                <th>Niveau</th>
+                <th>Score requis</th>
+                <th>Moyenne / flèche</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Modèle indicatif &mdash; ajustez les paramètres dans <code>main.js</code> selon les barèmes
+        validés par votre club ou la FFTA.
+      </p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
